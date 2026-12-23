@@ -66,4 +66,5 @@ workflow CALL_VARIANTS {
     vcf      = BCFTOOLS_VIEW.out.vcf       // tuple(meta, vcf.gz)
     index    = BCFTOOLS_INDEX.out.csi       // tuple(meta, vcf.gz.csi)
     stats    = BCFTOOLS_STATS.out.stats     // tuple(meta, stats.txt)
+    normalized_vcf = BCFTOOLS_NORM.out.vcf
 }

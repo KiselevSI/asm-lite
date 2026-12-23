@@ -12,6 +12,7 @@ include { PROKKA            } from '../modules/nf-core/prokka/main'
 include { PHAROKKA_PHAROKKA } from '../modules/nf-core/pharokka/pharokka/main'
 include { MAPPING           } from '../subworkflows/local/mapping'
 include { CALL_VARIANTS     } from '../subworkflows/local/call_variants'
+include { JOINT_SNPS        } from '../subworkflows/local/joint_snps'
 include { STATS             } from '../subworkflows/local/stats'
 include { MULTIQC           } from '../modules/nf-core/multiqc/main'
 
@@ -83,6 +84,7 @@ workflow ASMLITE {
         MAPPING(ch_trimmed)
 
         CALL_VARIANTS(MAPPING.out.bam_bai_ref)
+        JOINT_SNPS(MAPPING.out.bam_bai_ref, CALL_VARIANTS.out.normalized_vcf)
         ch_multiqc = ch_multiqc.mix(CALL_VARIANTS.out.stats.map { meta, f -> f })
     }
 
